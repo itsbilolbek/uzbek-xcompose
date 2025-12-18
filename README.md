@@ -10,6 +10,24 @@ Unlike standard keyboard layouts that use the generic "straight" apostrophe ('),
 
 Using these specific characters ensures that software treats them as part of the letter/word rather than punctuation, preventing incorrect line breaks and improving search/indexing for Uzbek text.
 
+## Installation (Manual Install)
+
+1. Download the rules file:
+```bash
+curl -L https://github.com/itsbilolbek/uzbek-xcompose/raw/refs/heads/main/XCompose -o ~/.XCompose
+```
+
+2. Enable Compose for GTK and Qt apps: Add these lines to your ~/.profile or ~/.bashrc file:
+```bash
+export GTK_IM_MODULE=compose
+export QT_IM_MODULE=compose
+export XCOMPOSEFILE="$HOME/.XCompose"
+```
+
+3. Set your Compose Key: You must choose a physical key to act as the "trigger." To set it to Right Control. Go to **Settings → Keyboard → Layouts → Options → Position of Compose Key**.
+
+Alternatively, you can install it via installation script: `./install.sh`.
+
 ## Installation (Home Manager)
 1. Add to your `flake.nix` inputs:
 ```nix
