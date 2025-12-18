@@ -12,9 +12,30 @@ Using these specific characters ensures that software treats them as part of the
 
 ## Installation (Home Manager)
 1. Add to your `flake.nix` inputs:
-   `uzbek-xcompose.url = "github:itsbilolbek/uzbek-xcompose";`
-2. Add to your Home Manager modules:
-   `modules = [ inputs.uzbek-xcompose.homeManagerModules.default ];`
+```nix
+{
+  inputs = {
+    # ... your other inputs
+    uzbek-xcompose.url = "github:itsbilolbek/uzbek-xcompose";
+  };
+}
+```
+
+2. Add to your Home Manager modules in `flake.nix`:
+
+```nix
+{
+  outputs = { nixpkgs, home-manager, uzbek-xcompose }:
+  {
+    homeConfigurations."Your-username" = home-manager.lib.homeManagerConfiguration {
+      modules = [
+        # Your other modules
+        inputs.uzbek-xcompose.homeManagerModules.default
+      ];
+    };
+  };
+}
+```
 
 ## Shortcuts (Compose Key = Right Control)
 | Characters | Sequence | Result |
